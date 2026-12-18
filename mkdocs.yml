@@ -6,7 +6,7 @@ repo_url: https://github.com/FAIRmat-NFDI/nomad-perovskite-solar-cells-database
 nav:
   - Home: index.md
   - Tutorial:
-      - tutorial/index.md
+      - Overview: tutorial/index.md
       - Sharing a Perovskite Composition: tutorial/sharing_a_perovskite_composition.md
       - Notebooks:
           - Query the Perovskite Database: notebooks/perla_notebooks/query-perovskite-database.ipynb
