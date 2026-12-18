@@ -2,6 +2,7 @@ import numpy as np
 from nomad.datamodel.data import ArchiveSection
 from nomad.datamodel.metainfo.annotations import (
     ELNAnnotation,
+    ELNComponentEnum,
     Filter,
     SectionProperties,
 )
@@ -16,6 +17,65 @@ class Author(ArchiveSection):
     name = Quantity(
         type=str,
         description='The full name of the author.',
+    )
+
+
+class FundingSource(ArchiveSection):
+    """
+    Information on the funding source for the project producing the data
+    """
+
+    funder_name = Quantity(
+        type=str,
+        description='Funding source for the project producing the data. Example: "European Commission"',
+        a_eln=ELNAnnotation(component=ELNComponentEnum.StringEditQuantity),
+    )
+
+    funder_identifier = Quantity(
+        type=str,
+        description='Uniquely identifies a funding entity. Example: "https://doi.org/10.13039/501100000780"',
+        a_eln=ELNAnnotation(component=ELNComponentEnum.StringEditQuantity),
+    )
+
+    funder_identifier_type = Quantity(
+        type=str,
+        description='The type of the funder_identifier.',
+        a_eln=ELNAnnotation(
+            component=ELNComponentEnum.EnumEditQuantity,
+            props=dict(
+                suggestions=[
+                    'Crossref Funder ID',
+                    'GRID',
+                    'ISNI',
+                    'ROR',
+                    'Other',
+                ]
+            ),
+        ),
+    )
+
+    scheme_URI = Quantity(
+        type=str,
+        description='The URI of the funder identifier scheme. Example: "https://www.crossref.org/services/funder-registry/"',
+        a_eln=ELNAnnotation(component=ELNComponentEnum.StringEditQuantity),
+    )
+
+    award_number = Quantity(
+        type=str,
+        description='The code assigned by the funder to a sponsored award (grant).',
+        a_eln=ELNAnnotation(component=ELNComponentEnum.StringEditQuantity),
+    )
+
+    award_URI = Quantity(
+        type=str,
+        description='The URI leading to a page provided by the funder for more information about the award (grant).',
+        a_eln=ELNAnnotation(component=ELNComponentEnum.StringEditQuantity),
+    )
+
+    award_title = Quantity(
+        type=str,
+        description='The human readable title or name of the award (grant).',
+        a_eln=ELNAnnotation(component=ELNComponentEnum.StringEditQuantity),
     )
 
 
@@ -93,6 +153,11 @@ class Reference(PublicationReference):
     # temporary fix for searchability of authors; should be not needed after basesections v2
     authors = SubSection(
         section_def=Author,
+        repeats=True,
+    )
+
+    funding_sources = SubSection(
+        section_def=FundingSource,
         repeats=True,
     )
 
