@@ -136,6 +136,20 @@ tandem_app = App(
                         options=10,
                         title='DOI',
                     ),
+                    MenuItemTerms(
+                        search_quantity=f'data.reference.funding_sources.funder_name#{schema}',
+                        show_input=True,
+                        options=5,
+                        width=6,
+                        title='Funding source',
+                    ),
+                    MenuItemTerms(
+                        search_quantity=f'data.reference.funding_sources.award_title#{schema}',
+                        show_input=True,
+                        options=5,
+                        width=6,
+                        title='Funding title',
+                    )
                 ],
             ),
             Menu(
